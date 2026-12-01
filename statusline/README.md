@@ -2,6 +2,10 @@
 
 One line of colored blocks at the bottom of Claude Code:
 
+![Status line screenshot](screenshot.png)
+
+As plain text:
+
 ```
 [ ctx ████░░░░░░ 42% of 1M ][ Opus 5.5 ][ medium ][ my-project ][ main ][ kv 99% hit 56.9k read +25 ][ 5h 12% ][ 7d 55% ]
 ```
