@@ -55,7 +55,13 @@ read -r cin ccr ccw <<<"$(echo "$input" | jq -r '.context_window.current_usage |
 ctot=$(( ${cin:-0} + ${ccr:-0} + ${ccw:-0} ))
 if [ "$ctot" -gt 0 ]; then
   hit=$(( ccr * 100 / ctot ))
-  out="$out$(block 25 255 "kv $hit% hit $(fmt "$ccr") read +$(fmt "$ccw")")"
+  out="$out$(block 25 255 "kv $hit% $(fmt "$ccr" | sed 's/\.[0-9]//')")"
+fi
+
+# Token usage block: cumulative session input/output tokens
+read -r tin tout <<<"$(echo "$input" | jq -r '.context_window | "\(.total_input_tokens // 0) \(.total_output_tokens // 0)"' 2>/dev/null)"
+if [ "${tin:-0}" -gt 0 ] || [ "${tout:-0}" -gt 0 ]; then
+  out="$out$(block 238 255 "tok $(fmt "${tin:-0}") in $(fmt "${tout:-0}") out")"
 fi
 
 [ -n "$five" ] && out="$out$(block 94 255 "5h $(printf '%.0f' "$five")%")"

@@ -7,7 +7,7 @@ One line of colored blocks at the bottom of Claude Code:
 As plain text:
 
 ```
-[ ctx ████░░░░░░ 42% of 1M ][ Opus 5.5 ][ medium ][ my-project ][ main ][ kv 99% hit 56.9k read +25 ][ 5h 12% ][ 7d 55% ]
+[ ctx ████░░░░░░ 42% of 1M ][ Opus 5.5 ][ medium ][ my-project ][ main ][ kv 99% 56k ][ tok 50.7k in 123 out ][ 5h 12% ][ 7d 55% ]
 ```
 
 | Block | Shows | Background |
@@ -17,7 +17,8 @@ As plain text:
 | Effort | current thinking effort level | burnt orange |
 | Folder | current directory name | deep blue |
 | Branch | git branch, or short commit ID if detached (hidden outside git) | teal |
-| KV cache | prompt cache hit rate for the last request, tokens read from cache, `+` tokens written | blue |
+| KV cache | prompt cache hit rate for the last request, tokens read from cache | blue |
+| Tokens | total input and output tokens for the session (hidden until Claude Code reports them) | dark grey |
 | 5h / 7d | usage-limit percentages (shown when Claude Code provides them) | brown / slate |
 
 ## Requirements
@@ -49,7 +50,7 @@ The new status line appears on the next refresh.
 ## Try it without installing
 
 ```sh
-echo '{"workspace":{"current_dir":"'"$PWD"'"},"effort":{"level":"medium"},"model":{"display_name":"Opus"},"context_window":{"context_window_size":1000000,"used_percentage":42,"current_usage":{"input_tokens":4,"cache_creation_input_tokens":25,"cache_read_input_tokens":56879}},"rate_limits":{"five_hour":{"used_percentage":12},"seven_day":{"used_percentage":55}}}' \
+echo '{"workspace":{"current_dir":"'"$PWD"'"},"effort":{"level":"medium"},"model":{"display_name":"Opus"},"context_window":{"context_window_size":1000000,"total_input_tokens":50712,"total_output_tokens":123,"used_percentage":42,"current_usage":{"input_tokens":4,"cache_creation_input_tokens":25,"cache_read_input_tokens":56879}},"rate_limits":{"five_hour":{"used_percentage":12},"seven_day":{"used_percentage":55}}}' \
   | bash statusline/statusline.sh
 ```
 
