@@ -2,7 +2,7 @@
 
 One line of colored blocks at the bottom of Claude Code:
 
-![Status line screenshot](screenshot.png)
+![Status line screenshot](statusline-tokens.png)
 
 As plain text:
 
